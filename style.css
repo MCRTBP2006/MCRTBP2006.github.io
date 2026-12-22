@@ -9,22 +9,43 @@
 }
 
 /* heavy hitters */
-
 * {
     margin: 0;
     padding: 0;
 }
 
+h1, h2 {
+    /* properties */
+    text-align: center;
+    font-family: monospace;    
+    font-size: 1.6rem;
+    font-weight: normal;
+}
+
+h2 {
+    /*properties*/
+    font-size: 1.4rem;
+    font-weight: bold;
+}
+
 body {
+    /*properties*/
     background-color: var(--white);
     font-family: monospace;
     font-size: 1.25rem;
 }
 
 .body-text {
+    /*positioning*/
     width: clamp(150px, 45%, 100%);
     margin-inline: auto;
     padding-block: 1rem;
+}
+
+.title { 
+    /* properties */
+    text-align: center;
+    font-family: monospace;
 }
 
 .header {
@@ -36,27 +57,12 @@ body {
     padding-inline: 3rem;
     border: 0.3rem solid var(--gray2);
     
-    /* properties */
-    font-size: 1.75rem;
-    text-align: center;
-    font-family: monospace;
+    /*properties*/
     background-color: var(--gray1);
+    text-align: center;
 }
 
 /* overflow warnign */
-
-.overflow-warning h1 {
-    font-size: 1.25rem;
-    text-align: center;
-    border-bottom: 0.15rem solid var(--red2);
-    padding: 0.2rem;
-}
-
-.overflow-warning p {
-    font-size: 1.15rem;
-    padding: 0.5rem;
-}
-
 .overflow-warning {
     /*positioning*/
     position: fixed;
@@ -75,6 +81,19 @@ body {
     padding-block: 1rem;
     box-sizing: border-box;
 }
+
+.overflow-warning h1 {
+    font-size: 1.25rem;
+    text-align: center;
+    border-bottom: 0.15rem solid var(--red2);
+    padding: 0.2rem;
+}
+
+.overflow-warning p {
+    font-size: 1.15rem;
+    padding: 0.5rem;
+}
+
 
 .overflow-warning > * {
     margin: auto;
@@ -95,4 +114,23 @@ body {
 .secret:hover::after {
     content: attr(data-hover);
     cursor: default;
+}
+
+/* typewriter effect */
+.typewriter-wrapper {
+    display: inline-block;
+}
+
+.typewriter {
+    /*note to future self: this method relies on a monospace font's even width distribution*/
+    /*another note to future self: typewriter only works with short one line sentences, stick to using it for titles*/
+    overflow: hidden;
+    white-space: nowrap;
+    clip-path: inset(0 100% 0 0);
+    animation: typing calc(var(--chars) * 0.04s) steps(var(--chars), end) forwards;
+}
+
+@keyframes typing {
+    from { clip-path: inset(0 100% 0 0); }
+    to { clip-path: inset(0 0 0 0); }
 }

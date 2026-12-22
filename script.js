@@ -1,3 +1,4 @@
+// overflow warning
 const warningBanner = document.querySelector(".overflow-warning")
 
 function checkHorizontalOverflow() {
@@ -16,3 +17,8 @@ const resizeObserver = new ResizeObserver(() => {
 
 resizeObserver.observe(document.body);
 window.addEventListener('resize', checkHorizontalOverflow);
+
+// typewriter effect
+document.querySelectorAll('.typewriter').forEach(el => {
+    el.style.setProperty('--chars', el.textContent.trim().length);
+});
