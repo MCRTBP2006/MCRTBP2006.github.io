@@ -1,5 +1,81 @@
-.header {
-    font-size: 18pt;
-    text-align: center;
+/* colors */
+:root {
+    --white: #ffffff;
+    --gray1: #e5e5e5;
+    --gray2: #d0d0d0;
+    --red1: #ffd2d2;
+    --red2: #ff8f8f;
+    --red3: #d57777;
+}
 
+/* constants */
+
+* {
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--white);
+    font-family: "EB Garamond";
+    font-size: 1.5rem;
+}
+
+/* overflow warnign config */
+
+.overflow-warning h1 {
+    font-size: 1.25rem;
+    text-align: center;
+    border-bottom: 0.3rem solid var(--red2);
+    padding: 0.5rem;
+}
+
+.overflow-warning p {
+    font-size: 1.15rem;
+    padding: 0.5rem;
+}
+
+.overflow-warning {
+    /*positioning*/
+    position: fixed;
+    inset: 0;
+    height: 100dvh;
+    z-index: 9999;
+    display: none;
+    flex-direction: column;
+    overflow-y: auto;
+    
+    /*properties*/
+    font-family: monospace;
+    color: var(--red3);
+    background-color: var(--red1);
+    padding-inline: 2rem;
+    padding-block: 1rem;
+    box-sizing: border-box;
+}
+
+.overflow-warning > * {
+    margin: auto;
+}
+
+.body-text {
+    width: clamp(350px, 40%, 100%);
+    margin-inline: auto;
+    padding-block: 1rem;
+}
+
+.header {
+    /* positioning */
+    width: clamp(350px, 40%, 100%);
+    margin-inline: auto;
+    margin-block: 1rem;
+    padding-block: 1rem;
+    padding-inline: 3rem;
+    border: 0.3rem solid var(--gray2);
+    
+    /* properties */
+    font-size: 1.75rem;
+    text-align: center;
+    font-family: monospace;
+    background-color: var(--gray1);
 }
