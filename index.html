@@ -1,17 +1,16 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
+	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<title>Portfolio</title>
+	<title>Homepage</title>
 	<link rel="stylesheet" href="style.css">
-	<link href='https://fonts.googleapis.com/css?family=EB Garamond' rel='stylesheet'>
 	<script src="script.js" defer></script>
 </head>
-<body>
+<body>	
     <div class="overflow-warning">
         <h1>Warning !</h1>
-        <p>You are viewing this webpage at a very high zoom, or on a very small screen!<br>The contents of this page may not as enjoyable as before. Please consider decreasing zoom percentage or viewing on a different display.</p>
+        <p>You are viewing this webpage in portrait mode!<br>The contents of this page may not as enjoyable as before. Please switch to landscape orientation to continue viewing.</p>
         <button class="secret" data-default="Thank you for your consideration." data-hover="GO FUCK YOURSELF!!!!!!!!!!!!!!">
             <span>
                 Thank you for your consideration.
@@ -19,13 +18,45 @@
         </button>
     </div>
     <div class="header">
-        <div class="typewriter-wrapper">
+        <!--<div class="typewriter-wrapper">
             <h1 class="title typewriter">Hi, my name is MH!</h1>
+        </div>-->
+        <div class="track-info"> 
+            <img src="img/wave.png" alt="unwantedtags" class="player-album">
+            <p>None selected</p>
         </div>
     </div>
-    <div class="body-text">
-        <h2>About me</h2>
-        <p>I am a 17 year old student based out of the United Arab Emirates at the moment. My favorite pasttimes are learning new things, listening to music, playing music, and playing video games.</p>
-    </div>
+    <table>
+        <colgroup>
+            <col style="width: 5%; text-align: center;">
+            <col>
+            <col style="width: 15%;">
+        </colgroup>
+        <tr>
+            <th>Track</th>
+            <th>Name</th>
+            <th>Artist</th>
+            <th>Album</th>
+        </tr>
+        <tr>
+            <td>1</td>
+            <td>About Me</td>
+            <td>MH</td>
+            <td>Debut (2021)</td>
+        </tr>
+        <tr>
+            <td>2</td>
+            <td>Projects</td>
+            <td>MH</td>
+            <td>Greatest Hits 2021-2026 (2026)</td>
+        </tr>
+        <tr>
+            <td>3</td>
+            <td>Achievements</td>
+            <td>MH</td>
+            <td>The Very Best of MH (2026)</td>
+        </tr>
+        
+    </table>
 </body>
 </html>

@@ -1,17 +1,24 @@
 /* colors */
 :root {
     --white: #ffffff;
+    --gray0: #f5f5f5;
     --gray1: #e5e5e5;
     --gray2: #d0d0d0;
+    --gray3: #c0c0c0;
     --red1: #ffd2d2;
     --red2: #ff8f8f;
     --red3: #d57777;
+    --yellow1: #ffffe5;
+    --yellow2: #ffffc5;
+    --blue1: #e0e0ff;
 }
 
 /* heavy hitters */
 * {
     margin: 0;
     padding: 0;
+    -webkit-font-smoothing: none;
+    font-smooth: never;
 }
 
 h1, h2 {
@@ -28,10 +35,18 @@ h2 {
     font-weight: bold;
 }
 
+@font-face {
+    font-family: "Lucida Grande";
+    src: url('fonts/LucidaGrande.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
 body {
     /*properties*/
     background-color: var(--white);
-    font-family: monospace;
+    font-family: "Lucida Grande", sans-serif;
     font-size: 1.25rem;
 }
 
@@ -48,18 +63,79 @@ body {
     font-family: monospace;
 }
 
+/*track player*/
+
 .header {
     /* positioning */
-    width: clamp(150px, 40%, 100%);
+    /*width: clamp(150px, 40%, 100%);*/
+    width: 100vw;
     margin-inline: auto;
-    margin-block: 1rem;
-    padding-block: 1rem;
+    margin-block: 0;
+    padding-block: 0.5rem;
     padding-inline: 3rem;
-    border: 0.3rem solid var(--gray2);
+    box-sizing: border-box;
+    display: flex;
+    justify-content: center;
+    align-items: center;
     
     /*properties*/
-    background-color: var(--gray1);
+    background: linear-gradient(0deg, var(--gray3), var(--gray0));
     text-align: center;
+    border: 2px solid var(--gray2);
+}
+
+.track-info {
+    /*positioning*/
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    margin-inline: auto;
+    width: 30%;
+    height: 4vh;
+    padding-block: 1.2rem;
+    
+    /*properties*/
+    background: linear-gradient(0deg, var(--yellow2) 0%, var(--yellow2) 55%, var(--yellow1) 55%, var(--yellow1) 100%);
+    border-radius: 5px;
+    border: 2px solid var(--gray2);
+    box-shadow: /*reflective edges*/
+        0px 1px 2px 0px var(--gray0),
+        0px -1px 2px 0px var(--gray3);
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.player-album {
+    /*positioning*/
+    position: absolute;
+    left: 4%;
+    width: 55px;
+
+    /*properties*/
+    animation: spin 3s linear infinite;
+    border-radius: 50%;
+    box-shadow: 0 0 5px 1px black;
+}
+
+/*square album*/
+/*.player-album {*/
+    /*position: absolute;*/
+    /*left: 2%;*/
+    /*width: 55px;*/
+/**/
+    /*border-radius: 5px;*/
+    /*box-shadow: 0 0 2px 0.1px black;*/
+/*}*/
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
 }
 
 /* overflow warnign */
@@ -133,4 +209,55 @@ body {
 @keyframes typing {
     from { clip-path: inset(0 100% 0 0); }
     to { clip-path: inset(0 0 0 0); }
+}
+
+
+/*song list*/
+table {
+    /*positionign*/
+    /*width: clamp(200px, 50%, 100%);*/
+    width: 100vw;
+    margin-inline: auto;
+    padding-top: 0;
+    
+    /*properties*/
+    table-layout: fixed;
+    font-size: 1.15rem;
+    border-spacing: 0;
+    border: 1px solid var(--gray2);
+}
+
+td, th {
+    /*properties*/
+    padding: 8px;
+    text-align: left;
+    border-bottom: 1px solid var(--gray2);
+    border-right: 1px solid var(--gray2);
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+th {
+    background: linear-gradient(0deg, var(--gray3), var(--gray0));
+    border-right: none;
+    font-weight: normal;
+}
+
+tr:last-child td {
+    /*properties*/
+    border-bottom: none;
+}
+
+th:last-child, td:last-child {
+    /*properties*/
+    border-right: none;
+}
+
+tr:nth-child(even) {
+    background-color: var(--gray0);
+}
+
+td:nth-child(1), th:nth-child(1) {
+    text-align: center
 }
