@@ -39,7 +39,7 @@ const isPortrait = window.innerHeight > window.outerHeight;
 
 function checkOrientation() {
     const isPortrait = window.innerHeight > window.innerWidth;
-    if (isPortrait && !isMobile) {
+    if (isPortrait) {
         warningBanner.style.display = 'flex';
         console.log("user is in portrait mode!");
     } else {

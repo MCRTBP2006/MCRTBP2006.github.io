@@ -110,8 +110,8 @@ body {
 .player-album {
     /*positioning*/
     position: absolute;
-    left: 4%;
-    width: 55px;
+    left: 5%;
+    width: 50px;
 
     /*properties*/
     animation: spin 3s linear infinite;
@@ -144,7 +144,7 @@ body {
     position: fixed;
     inset: 0;
     height: 100%;
-    z-index: 9999;
+    z-index: 10000;
     display: none;
     flex-direction: column;
     overflow-y: auto;
