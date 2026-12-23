@@ -18,13 +18,28 @@
 // resizeObserver.observe(document.body);
 // window.addEventListener('resize', checkHorizontalOverflow);
 
+
 // watch for mobile users
+mobileWarning = document.querySelector('.mobile-warning');
+
+function checkMobile() {
+    const isMobile = window.matchMedia("(any-pointer: coarse) and (any-hover: none)").matches;
+    if (isMobile) {
+        console.log("touchscreen detected")
+        mobileWarning.style.display = 'flex';
+    } else {
+        console.log("touchscreen not detected")
+    }
+}
+checkMobile();
+
+// watch for portrait mode
 warningBanner = document.querySelector(".overflow-warning");
 const isPortrait = window.innerHeight > window.outerHeight;
 
 function checkOrientation() {
     const isPortrait = window.innerHeight > window.innerWidth;
-    if (isPortrait) {
+    if (isPortrait && !isMobile) {
         warningBanner.style.display = 'flex';
         console.log("user is in portrait mode!");
     } else {

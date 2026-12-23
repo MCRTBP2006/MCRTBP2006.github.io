@@ -138,6 +138,38 @@ body {
     }
 }
 
+/* mobile/touchscreen warnign */
+.mobile-warning {
+    /*positioning*/
+    position: fixed;
+    inset: 0;
+    height: 100%;
+    z-index: 9999;
+    display: none;
+    flex-direction: column;
+    overflow-y: auto;
+    
+    /*properties*/
+    font-family: monospace;
+    color: var(--red3);
+    background-color: var(--red1);
+    padding-inline: 2rem;
+    padding-block: 1rem;
+    box-sizing: border-box;
+}
+
+.mobile-warning h1 {
+    font-size: 1.25rem;
+    text-align: center;
+    border-bottom: 0.15rem solid var(--red2);
+    padding: 0.2rem;
+}
+
+.mobile-warning p {
+    font-size: 1.15rem;
+    padding: 0.5rem;
+}
+
 /* overflow warnign */
 .overflow-warning {
     /*positioning*/
