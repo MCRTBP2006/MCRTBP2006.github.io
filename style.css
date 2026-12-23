@@ -148,6 +148,7 @@ body {
     display: none;
     flex-direction: column;
     overflow-y: auto;
+    align-items: center;
     
     /*properties*/
     font-family: monospace;
